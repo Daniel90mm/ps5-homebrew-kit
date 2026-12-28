@@ -1,0 +1,14 @@
+build/
+__pycache__/
+.pytest_cache/
+*.elf
+*.gguf
+*.beak
+*.safetensors
+*.bin
+mind.bundle
+mind.keep
+mind.vocab
+mind.wide
+*.jsonl
+*.log

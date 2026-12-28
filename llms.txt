@@ -1,0 +1,35 @@
+# PS5 homebrew kit
+
+> Small C and C++ parts for PS5 homebrew games: TV picture, DualSense effects, sound, microphone with speech to text, compute on the graphics chip, a ray marching 3D renderer, and a 9B language model on the console. Games are written and played on a computer first, against stand-ins. Measured on one console, firmware 14.40.
+
+Start with AGENTS.md. Make a game by copying apps/starter, and look at its pictures with `python3 scripts/try_laptop.py NAME`. Ask the person before anything goes to a console.
+
+## Start
+
+- [AGENTS.md](AGENTS.md): order of work, rules that protect the console, which file for which job, how to check
+- [Your own game](guides/your-game.md): from a copy of the starter to the console
+- [Set up](guides/set-up.md): SDK, compiler image, first program
+- [Start and leave](guides/start-and-leave.md): launcher entry, log, the only safe way to end
+
+## Parts
+
+- [Controller](guides/controller.md): vibration by voice coils, triggers, light bar, touchpad
+- [Picture on the TV](guides/tv-picture.md): 480 x 270 from the processor, shown at 1920 x 1080, or sharp
+- [Microphone](guides/microphone.md): words from the controller's microphone
+- [Graphics chip](guides/chip.md): your own compute kernels
+- [3D renderer](guides/renderer.md): ray marching at 60 pictures a second
+- [Language model](guides/language-model.md): characters that answer, beside the picture
+
+## Code to read
+
+- [apps/starter/game.h](apps/starter/game.h): the smallest game
+- [apps/spark-tug/main.cpp](apps/spark-tug/main.cpp): triggers, light and vibration that follow a game
+- [apps/files/README.md](apps/files/README.md): a file browser, for tools with text and menus at 1920 x 1080
+- [apps/starter/main.cpp](apps/starter/main.cpp): the console's side of it
+- [apps/dualsense/pad.h](apps/dualsense/pad.h): every controller, sound and microphone call, with its numbers
+- [apps/light/chip.h](apps/light/chip.h): the graphics chip
+
+## Optional
+
+- [Island](guides/island.md): the full example, a talking 3D game
+- [Licences](LICENCES.md): what each part rests on
