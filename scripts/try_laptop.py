@@ -5,7 +5,7 @@
   try_laptop.py -h                       this text
 
 Compiles main.cpp and game.h with g++ against stand-ins for the console's calls, lets the player in apps/NAME/laptop.h play, and writes
-one PNG a second and log.txt to build/try-NAME. What the game saved there stays for the next run. Exit code 0: it played and left cleanly, with the controller and the sound given back.
+one PNG a second, all of them small on one page (sheet.png), and log.txt to build/try-NAME. What the game saved there stays for the next run. Exit code 0: it played and left cleanly, with the controller and the sound given back.
 It shows that the program works, not that the console does. FAULT=nopad (or nosound, refuse) in the environment acts out a fault.
 """
 import argparse
@@ -31,6 +31,25 @@ def png(picture):
     return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">2I5B", w, h, 8, 2, 0, 0, 0)) + part(b"IDAT", zlib.compress(lines)) + part(b"IEND", b"")
 
 
+def sheet(pictures, across=4, widest=480):
+    """All pictures of one size, made small, side by side and row under row, as one PPM picture."""
+    small = []
+    for picture in pictures:
+        w, h = (int(n) for n in picture.split(b"\n", 1)[0].split()[1:3])
+        step, rows = -(-w // widest), picture.split(b"\n", 1)[1]
+        lines = []
+        for y in range(0, h, step):
+            row, line = rows[y * w * 3:(y + 1) * w * 3], bytearray(len(range(0, w, step)) * 3)
+            for colour in range(3):
+                line[colour::3] = row[colour::3 * step]
+            lines.append(bytes(line))
+        small.append(lines)
+    while len(small) % across:
+        small.append([bytes(len(line)) for line in small[0]])
+    rows = [b"".join(lines) for start in range(0, len(small), across) for lines in zip(*small[start:start + across])]
+    return f"P6 {len(rows[0]) // 3} {len(rows)} 255\n".encode() + b"".join(rows)
+
+
 def play(name, seconds, out):
     """Builds and runs apps/NAME. Gives (exit code, all that was said)."""
     app = ROOT / "apps" / name
@@ -54,7 +73,10 @@ def play(name, seconds, out):
             if done.returncode:
                 return done.returncode, done.stderr
         done = subprocess.run([work / "game", "--app-slot"], capture_output=True, text=True, timeout=seconds + 60)
-    for picture in out.glob("*.ppm"):
+    pictures = sorted(out.glob("*.ppm"))
+    if pictures:
+        (out / "sheet.png").write_bytes(png(sheet([picture.read_bytes() for picture in pictures])))
+    for picture in pictures:
         picture.with_suffix(".png").write_bytes(png(picture.read_bytes()))
         picture.unlink()
     shown = done.stdout.splitlines()             # each line of the program goes to the console's log too, which is stderr here

@@ -74,7 +74,7 @@ Examples from small to large: `apps/starter` (picture, controller, sound, saves)
 | your game | `python3 scripts/try_laptop.py NAME` | it compiles, plays, and gives everything back. Pictures to look at |
 | without controller, sound | `FAULT=nopad`, `FAULT=nosound`, `FAULT=refuse` before it | the game goes on |
 | the program | `bash apps/NAME/build.sh` | it builds, and `check_elf.py` accepts it |
-| the parts | `uv run --no-project --with pytest --with numpy pytest -q tests/test_starter.py` | one file for each part; run those you touched |
+| the parts | `uv run --no-project --with pytest --with numpy pytest -q tests/test_starter.py` | one file for each part; run those you touched. `test_island_ps5.py` plays whole games: 11 minutes on a laptop. The image has no address sanitizer: the tests use `-fsanitize=undefined` |
 | before publishing | `python3 scripts/scrub_check.py` | no private addresses, names, keys, weights or programs |
 
 **The stand-ins repeat what we believe about the console.** A pass proves your logic, and nothing about the console. In your report keep
